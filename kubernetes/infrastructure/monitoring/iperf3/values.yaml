@@ -6,7 +6,7 @@ controllers:
           TZ: "Europe/Berlin"
         image:
           repository: networkstatic/iperf3
-          tag: latest@sha256:5b99d62400dc1ffd8ac212dba1c576f27ce4df01d6cd3cba0fbdca6850ca1e90
+          tag: latest@sha256:e449b7d4aa1e06076cb7645308bee5e25f7ad430741aa3e3c1fe2c592d6ea2f6
         args:
           - -s
         securityContext:
