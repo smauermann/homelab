@@ -39,7 +39,7 @@ spec:
               mountPath: /combined-config
       containers:
         - name: adguard
-          image: docker.io/adguard/adguardhome:v0.107.73@sha256:7fbf01d73ecb7a32d2d9e6cef8bf88e64bd787889ca80a1e8bce30cd4c084442
+          image: docker.io/adguard/adguardhome:v1.0.2@sha256:bf07bd1fcdc47c4b5878897442d77ff8ed103de9cbe65c6b1d868829bf86d152
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
