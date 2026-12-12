@@ -156,7 +156,7 @@ dashboards:
     cloudnative-pg:
       # renovate: depName="CloudNativePG"
       gnetId: 20417
-      revision: 4
+      revision: 5
       datasource: Prometheus
     volsync:
       # renovate: depName="VolSync Dashboard"
