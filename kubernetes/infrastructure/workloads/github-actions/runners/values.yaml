@@ -21,7 +21,7 @@ template:
     containers:
       - name: runner
         # renovate: datasource=docker depName=ghcr.io/smauermann/actions-runner
-        image: ghcr.io/smauermann/actions-runner:2.338.0@sha256:88a9d3de81941887cb96f4318419bf362d9bf23a96cbe24f159f0155906b2ef6
+        image: ghcr.io/smauermann/actions-runner:2.339.0@sha256:8f63301e357196744e9d4c7834e13a5a69c2fc24ad215904f8b7150fe2aef6e6
         command: ["/home/runner/run.sh"]
         env:
           - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
