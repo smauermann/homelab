@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/bjw-s-labs/calibre-web
-          tag: 0.6.26@sha256:87a0d524582303d1dbe399c9b6bce603e0bdcc4d9bd7732d105c0a37e4736ce8
+          tag: 0.6.28@sha256:ac74e5f6c91dc67d726779b503cb3e4773001dc797decef4bbbc97c40e449f97
         env:
           CACHE_DIR: /cache
           TZ: "Europe/Berlin"
