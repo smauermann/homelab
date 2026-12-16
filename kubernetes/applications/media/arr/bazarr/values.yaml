@@ -7,7 +7,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/home-operations/bazarr
-          tag: 1.6.1@sha256:e5d192a6f62a4f2336b40e1021fb3e31acfeb125ba970b65bcf6d607e29146cf
+          tag: 1.6.3@sha256:5afbb62d26aab61e98f0e238176d0d0e06618c17f48e02a7c201262de2bfe1a9
         envFrom:
           - configMapRef:
               name: common-env
