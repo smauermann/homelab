@@ -96,12 +96,13 @@ persistence:
     # ~1.9GiB) on its own non-backed-up volume so the volsync backup only
     # contains stateful data. Jellyfin re-downloads this content on its own.
     #
-    # Staged migration (2 PRs):
-    #   1. This PR creates the volume, mounted at a staging path Jellyfin
+    # Staged migration:
+    #   1. Merged: volume created, mounted at a staging path Jellyfin
     #      ignores.
-    #   2. Follow-up PR: populate it with a one-time copy of
-    #      /config/metadata (preserves the ~32 custom item posters that are
-    #      not provider art), then switch this mountPath to /config/metadata.
+    #   2. This PR: volume was populated with a one-time copy of
+    #      /config/metadata (preserves the ~32 item images incl. custom
+    #      posters); switching the mountPath to /config/metadata cuts
+    #      Jellyfin over to it.
     storageClass: longhorn-single-replica
     type: persistentVolumeClaim
     accessMode: ReadWriteOnce
@@ -109,7 +110,7 @@ persistence:
     retain: true
     forceRename: jellyfin-metadata
     globalMounts:
-      - path: /metadata-migration
+      - path: /config/metadata
   media:
     type: nfs
     server: nas.internal
