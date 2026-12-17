@@ -26,3 +26,18 @@ helmCharts:
       restore:
         enabled: true
         pvcSize: 10Gi
+
+# pvc-backup 2.3.0 does not expose volsync's unlock option, so patch it in
+# directly: clear the stale restic lock left by a mover pod that died on
+# 2026-10-27 during the 2-month backup failure window. One-shot: the next
+# sync runs `restic unlock` before backup and records it in
+# status.restic.lastUnlocked; it will not run again unless the value
+# changes. Safe to drop this patch afterwards.
+patches:
+  - target:
+      kind: ReplicationSource
+      name: jellyfin-volsync-b2
+    patch: |-
+      - op: add
+        path: /spec/restic/unlock
+        value: unlock-stale-lock-2026-12-17
