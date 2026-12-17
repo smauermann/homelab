@@ -22,6 +22,7 @@ helmCharts:
       appName: *app
       backup:
         pvcName: jellyfin-config
+        cacheCapacity: 5Gi
       restore:
         enabled: true
         pvcSize: 10Gi
