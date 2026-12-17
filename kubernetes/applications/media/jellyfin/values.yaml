@@ -91,6 +91,25 @@ persistence:
     existingClaim: jellyfin-config
     globalMounts:
       - path: /config
+  metadata:
+    # Regenerable provider metadata (People/actor images, studio/genre art,
+    # ~1.9GiB) on its own non-backed-up volume so the volsync backup only
+    # contains stateful data. Jellyfin re-downloads this content on its own.
+    #
+    # Staged migration (2 PRs):
+    #   1. This PR creates the volume, mounted at a staging path Jellyfin
+    #      ignores.
+    #   2. Follow-up PR: populate it with a one-time copy of
+    #      /config/metadata (preserves the ~32 custom item posters that are
+    #      not provider art), then switch this mountPath to /config/metadata.
+    storageClass: longhorn-single-replica
+    type: persistentVolumeClaim
+    accessMode: ReadWriteOnce
+    size: 5Gi
+    retain: true
+    forceRename: jellyfin-metadata
+    globalMounts:
+      - path: /metadata-migration
   media:
     type: nfs
     server: nas.internal
