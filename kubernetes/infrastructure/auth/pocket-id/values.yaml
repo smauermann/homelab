@@ -13,7 +13,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/pocket-id/pocket-id
-          tag: v2.15.0@sha256:ec46886301a3159b2b32334ca1da83539c9e36f8d84bc566dafaf889ac509f2a
+          tag: v3.2.0@sha256:991ce5abd0f42214ae9f1d988860bcf86e3bdfec0abd9c6236fcba8e3719cba1
         env:
           ANALYTICS_DISABLED: "true"
           APP_URL: https://pid.costanza.cloud
