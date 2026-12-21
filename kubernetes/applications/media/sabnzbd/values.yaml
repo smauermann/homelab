@@ -16,6 +16,7 @@ controllers:
             sabnzbd.servarr.svc.cluster,
             sabnzbd.servarr.svc.cluster.local,
             sabnzbd.costanza.cloud
+          SABNZBD__VERIFY_XFF_HEADER: "1"
         envFrom:
           - configMapRef:
               name: common-env
