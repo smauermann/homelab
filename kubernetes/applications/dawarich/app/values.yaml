@@ -6,7 +6,7 @@ controllers:
       app: &dawarich
         image:
           repository: docker.io/freikin/dawarich
-          tag: 1.7.5@sha256:dceef4bf7bd5e6a842d61cdd2a82440a0db34f70dc766e02b0b3b212e13b4ba6
+          tag: 1.26.4@sha256:6c74f72f8739360f1df153febeb0b9e4151d245d618eaedbc5225d467d578742
         command:
           - "web-entrypoint.sh"
         args:
